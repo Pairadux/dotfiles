@@ -231,11 +231,14 @@ widget.needs-attention {
 }
 
 /* The percentage a level drawer slides out: text-sized rather than icon-sized,
-   and tucked up against the icon it belongs to. */
+   and tucked up against the icon it belongs to. A rule on its far side keeps
+   it from reading as the neighbour's, and slides away with the drawer. */
 #pulseaudio.level,
 #backlight.level {
   font-size: 14px;
   padding-right: 0;
+  border-left-style: solid;
+  border-color: alpha(@fg, 0.25);
 }
 
 #network {
