@@ -130,6 +130,15 @@ tooltip label {
   color: @muted;
 }
 
+/* A stopped player leaves the module up but never fills it (waybar 0.16 skips
+   its update on Stopped), and mpd-mpris is always present, so mpd at rest
+   would draw an empty pill. Only a playing or paused label gets the island. */
+#mpris:not(.playing):not(.paused) {
+  background: transparent;
+  border-style: none;
+  box-shadow: none;
+}
+
 /* Empty workspace: hyprland/window emits nothing, so drop its pill too. */
 window#waybar.empty #window {
   padding: 0;
