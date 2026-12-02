@@ -114,7 +114,7 @@ tooltip label {
    4) Center
    ------------------------------------------------------ */
 
-#window {
+#custom-window {
   color: @fg_dim;
   font-weight: normal;
   padding: 0 13px;
@@ -137,12 +137,6 @@ tooltip label {
   background: transparent;
   border-style: none;
   box-shadow: none;
-}
-
-/* Empty workspace: hyprland/window emits nothing, so drop its pill too. */
-window#waybar.empty #window {
-  padding: 0;
-  margin: 0;
 }
 
 /* ------------------------------------------------------
@@ -302,7 +296,7 @@ widget.needs-attention {
    above the middle of a pill while the icons sit centred. Nudge the text-only
    labels down to match. Last in the file so it wins over each module's own
    padding shorthand. */
-#window,
+#custom-window,
 #mpris,
 #clock,
 #pulseaudio.level,

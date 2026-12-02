@@ -28,7 +28,7 @@
     "modules-left": [
         "custom/power",
         "hyprland/workspaces",
-        "hyprland/window"
+        "custom/window"
     ],
     "modules-center": [
         "mpris"
@@ -94,21 +94,12 @@
         "special-visible-only": true
     },
 
-    "hyprland/window": {
-        "format": "{class}",
+    // The focused app. The script hides the module while nothing is focused,
+    // and maps app IDs to names, since custom modules have no rewrite.
+    "custom/window": {
+        "exec": "~/.config/waybar/scripts/active-window.sh",
         "max-length": 40,
-        // A class is the app ID, often reverse-DNS; show the app's name instead.
-        // Each rule has to match the whole formatted label, ignoring case.
-        "rewrite": {
-            "com\\.mitchellh\\.ghostty": "Ghostty",
-            "zen(-alpha|-beta|-browser)?": "Zen Browser",
-            "org\\.pulseaudio\\.pavucontrol": "Volume Control",
-            "blueman-manager": "Bluetooth Manager",
-            "nm-connection-editor": "Network Connections",
-            "com\\.moonlight_stream\\.moonlight": "Moonlight",
-            "keymapp": "Keymapp",
-            "steam": "Steam"
-        }
+        "escape": true
     },
 
     // Whatever MPRIS player is active: mpd through mpd-mpris, browsers, mpv.
