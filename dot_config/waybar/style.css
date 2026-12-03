@@ -231,6 +231,9 @@ widget.needs-attention {
 #backlight.level {
   font-size: 14px;
   padding-right: 0;
+}
+
+#backlight.level {
   border-left-style: solid;
   border-color: alpha(@fg, 0.25);
 }
