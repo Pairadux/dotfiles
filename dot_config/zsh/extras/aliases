@@ -93,8 +93,8 @@ alias wifireset='sudo modprobe -r brcmfmac_wcc brcmfmac && sudo modprobe brcmfma
 # *-------------*
 # | GPU RESCUE  |
 # *-------------*
-# SysRq reboot over SSH when the GPU drops off the bus (see ~/gpu-diag/rescue/INSTALLED.md)
-alias rescue='sudo /usr/local/bin/sysrq-reboot'
+# SysRq power-off over SSH when the GPU drops off the bus (see ~/gpu-diag/rescue/INSTALLED.md)
+alias rescue='sudo /usr/local/bin/sysrq-poweroff'
 
 # *---------*
 # | CLAUDE  |
