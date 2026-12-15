@@ -427,7 +427,7 @@ return {
             },
             display = {
                 chat = {
-                    window = { layout = 'vertical', position = 'right' },
+                    window = { layout = 'vertical', position = 'right', width = 0.25 },
                 },
             },
         },
