@@ -29,7 +29,7 @@ return {
                 html = { 'prettier' },
                 svelte = { 'prettier' },
 
-                python = { 'ruff' },
+                python = { 'ruff_organize_imports', 'ruff_format' },
 
                 c = { 'clang-format' },
                 cpp = { 'clang-format' },
