@@ -95,6 +95,12 @@ return {
                     source = 'if_many',
                     spacing = 2,
                 },
+                -- Show the diagnostic under the cursor after jumping with ]d / [d
+                jump = {
+                    on_jump = function(_, bufnr)
+                        vim.diagnostic.open_float { bufnr = bufnr, scope = 'cursor', focus = false }
+                    end,
+                },
             }
             -- blink.cmp advertises its completion capabilities to every server itself,
             -- via vim.lsp.config('*'), so nothing is merged here.
