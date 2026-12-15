@@ -438,7 +438,7 @@ return {
             },
             display = {
                 chat = {
-                    window = { layout = 'vertical', position = 'right', width = 0.25 },
+                    window = { layout = 'vertical', position = 'right', width = 0.33 },
                 },
             },
         },
