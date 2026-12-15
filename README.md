@@ -14,7 +14,7 @@ I am currently in love with [Folke's Tokyo Night Color Scheme](https://github.co
   - View the [README](./dot_config/zsh/README.md)
 - Custom [Nvim](https://neovim.io/) configuration loosely based on [Kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim)
   - View the [README](./dot_config/nvim/README.md)
-- [Tmux](https://github.com/tmux/tmux) configurations utilizing [TPM](https://github.com/tmux-plugins/tpm) and various Tmux plugins. Custom mappings and leader keys
+- [Tmux](https://github.com/tmux/tmux) configurations with custom mappings and leader keys, plus Ctrl-h/j/k/l navigation shared with Neovim
   - View the [README](./dot_config/tmux/README.md)
 - Basic [Ghostty](https://ghostty.org/) configuration and theming (**currently my primary terminal**)
 - Basic [Wezterm](https://wezfurlong.org/wezterm/index.html) configuration and theming
