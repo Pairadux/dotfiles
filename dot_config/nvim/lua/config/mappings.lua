@@ -42,7 +42,12 @@ map('n', '<Tab>',   '<cmd>bnext<CR>', { desc = 'Buffer Goto Next' })
 map('n', '<S-Tab>', '<cmd>bprev<CR>', { desc = 'Buffer Goto Prev' })
 
 -- Miscellaneous Normal Mappings
-map('n', '<Esc>',      '<cmd>noh<CR>',            { desc = 'Clear Highlights' })
+-- Built-in multicursor clears on <C-l>, which is taken by window movement above
+local mcursor_ns = vim.api.nvim_create_namespace 'nvim.multicursor'
+map('n', '<Esc>', function()
+    vim.cmd.nohlsearch()
+    vim.api.nvim_buf_clear_namespace(0, mcursor_ns, 0, -1)
+end, { desc = 'Clear Highlights and Multicursors' })
 -- map('n', '<C-s>',      '<cmd>w<CR>',              { desc = 'Save File' })
 map('n', '<leader>od', vim.diagnostic.setloclist, { desc = '[O]pen [D]iagnostic Loclist' })
 
