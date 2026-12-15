@@ -394,6 +394,14 @@ return {
         },
         keys = {
             { '<leader>ac', '<cmd>CodeCompanionChat Toggle<cr>', mode = { 'n', 'v' }, desc = '[C]hat Toggle' },
+            {
+                '<leader>ab',
+                function()
+                    require('codecompanion').toggle { window_opts = { layout = 'buffer' } }
+                end,
+                mode = { 'n', 'v' },
+                desc = 'Chat Toggle in [B]uffer',
+            },
             { '<leader>aa', '<cmd>CodeCompanionChat Add<cr>', mode = 'v', desc = '[A]dd Selection to Chat' },
             { '<leader>ap', '<cmd>CodeCompanionActions<cr>', mode = { 'n', 'v' }, desc = 'Action [P]alette' },
             { '<leader>an', '<cmd>CodeCompanionChat<cr>', desc = '[N]ew Chat' },
