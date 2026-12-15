@@ -32,6 +32,10 @@ cleanup = true
 #   autodetect, aura, garuda_update, pacman, pamac, paru, pikaur, trizen, yay
 arch_package_manager = "yay"
 
+# Keep sudo credentials alive while yay builds; long AUR builds outlast the
+# timestamp cached by pre_sudo, so the install prompt times out unattended
+yay_arguments = "--sudoloop"
+
 # Show Arch news before updating (recommended!)
 show_arch_news = true
 
