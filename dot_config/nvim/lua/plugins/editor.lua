@@ -11,7 +11,18 @@ return {
     { 'NMAC427/guess-indent.nvim', cond = false }, -- auto indent-detection; disabled in favor of ftplugin/formatter-driven indentation
 
     -- Mini {{{
-    { 'nvim-mini/mini.ai', opts = {} },
+    {
+        'nvim-mini/mini.ai',
+        -- Capitalised so the built-in an/in (treesitter selection) and al/il (buffer/line) stay reachable
+        opts = {
+            mappings = {
+                around_next = 'aN',
+                inside_next = 'iN',
+                around_last = 'aL',
+                inside_last = 'iL',
+            },
+        },
+    },
 
     { 'nvim-mini/mini.align', opts = {} },
 
