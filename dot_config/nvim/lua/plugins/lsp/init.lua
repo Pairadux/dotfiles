@@ -71,7 +71,7 @@ return {
                             vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf })
                         end, '[L]anguage Inlay [H]ints')
                     end
-                    -- Disable Ruff's hover in favor of Pyright
+                    -- Disable Ruff's hover in favor of ty
                     if client and client.name == 'ruff' then
                         client.server_capabilities.hoverProvider = false
                     end
@@ -153,13 +153,9 @@ return {
                 -- svelte = {},           -- pairs with 'svelte-language-server'
                 -- ts_ls = {},            -- pairs with 'typescript-language-server'
                 -- rust_analyzer = {},    -- pairs with 'rust-analyzer' (or rustup's copy)
-                pyright = {
-                    settings = {
-                        pyright = {
-                            disableOrganizeImports = true,
-                        },
-                    },
-                },
+                -- Python: ty (types, completion, navigation) + ruff (lint, format, imports).
+                -- ty finds the project's .venv on its own, so uv venvs need no activation.
+                ty = {},
                 ruff = {},
                 -- jdtls = {
                 --     cmd = {
@@ -261,7 +257,7 @@ return {
                 'prettier',
                 'clang-format',
                 'shfmt',
-                'pyright',
+                'ty',
                 'ruff',
                 'gopls',
                 'gofumpt',
