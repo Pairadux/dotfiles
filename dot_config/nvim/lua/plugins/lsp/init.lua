@@ -96,11 +96,8 @@ return {
                     spacing = 2,
                 },
             }
-            -- LSP servers and clients are able to communicate to each other what features they support.
-            --  By default, Neovim doesn't support everything that is in the LSP specification.
-            --  When you add blink.cmp, luasnip, etc. Neovim now has *more* capabilities.
-            --  So, we create new capabilities with blink.cmp, and then broadcast that to the servers.
-            local capabilities = require('blink.cmp').get_lsp_capabilities()
+            -- blink.cmp advertises its completion capabilities to every server itself,
+            -- via vim.lsp.config('*'), so nothing is merged here.
             -- Enable the following language servers
             --  Add any additional override configuration in the following tables. Available keys are:
             --  - cmd (table): Override the default command used to start the server
@@ -208,23 +205,16 @@ return {
                 },
                 hyprls = {},
             }
-            -- Merge blink capabilities into each server and register with native LSP API
             for name, server in pairs(servers) do
-                server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
                 vim.lsp.config(name, server)
                 vim.lsp.enable(name)
             end
             -- Godot (GDScript): the language server runs *inside* the Godot editor, reachable
             -- over TCP on 127.0.0.1:6005 — so it is wired up by hand, not installed via Mason.
-            -- Configured outside the loop above because Godot's server doesn't implement
-            -- textDocument/typeDefinition, and a deep-merge can't delete a capability key.
-            local gdscript_capabilities = vim.deepcopy(capabilities)
-            gdscript_capabilities.textDocument.typeDefinition = nil
             vim.lsp.config('gdscript', {
                 cmd = vim.lsp.rpc.connect('127.0.0.1', 6005),
                 filetypes = { 'gdscript', 'gdshader' },
                 root_markers = { 'project.godot', '.git' },
-                capabilities = gdscript_capabilities,
                 handlers = {
                     -- Godot spams "Method not found: godot/reloadScript" on save; swallow just that.
                     ['window/showMessage'] = function(err, result, ctx)
