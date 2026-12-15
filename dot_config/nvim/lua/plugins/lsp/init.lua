@@ -266,6 +266,7 @@ return {
                 'shellcheck',
                 'golangci-lint',
                 'gdtoolkit', -- provides the gdformat binary (gdlint also installed, unused)
+                'claude-agent-acp', -- not LSP: the agent codecompanion's claude_code adapter spawns
             }
             -- Mason has no Linux arm64 build of hyprls, so there it comes from the
             -- AUR `hyprls` package and is found on PATH. Only Linux reports
