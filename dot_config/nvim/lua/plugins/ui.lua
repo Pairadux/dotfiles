@@ -89,6 +89,15 @@ return {
         end,
     }, -- }}}
 
+    -- Render Markdown {{{
+    {
+        'MeanderingProgrammer/render-markdown.nvim',
+        -- Scoped to CodeCompanion chat buffers; with no `file_types` set, the plugin renders exactly these fts
+        ft = { 'codecompanion', 'codecompanion_chat_input' },
+        dependencies = { 'nvim-mini/mini.icons' },
+        opts = {},
+    }, -- }}}
+
     -- Indent Blankline {{{
     {
         'lukas-reineke/indent-blankline.nvim',

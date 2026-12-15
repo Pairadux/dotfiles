@@ -278,7 +278,7 @@ return {
             -- Document existing key chains
             spec = {
                 { '<leader>f', group = '[F]ind', icon = { icon = '', color = 'orange' } },
-                { '<leader>a', group = '[A]I', icon = { icon = '', color = 'orange' }, mode = { 'n', 'v' } },
+                { '<leader>a', group = '[A]I Chat', icon = { icon = '', color = 'orange' }, mode = { 'n', 'v' } },
                 { '<leader>c', group = '[C]urrent', icon = { icon = '󰠶', color = 'orange' } },
                 { '<leader>g', group = '[G]it', icon = { icon = '', color = 'orange' }, mode = { 'n', 'v' } },
                 { '<leader>o', group = '[O]pen', icon = { icon = '', color = 'orange' } },
@@ -331,6 +331,7 @@ return {
     -- ClaudeCode {{{
     {
         'coder/claudecode.nvim',
+        enabled = false, -- replaced by codecompanion.nvim; flip to re-enable (and disable codecompanion's keys)
         dependencies = { 'folke/snacks.nvim' },
         config = true,
         -- `cmd` lets lazy.nvim create command stubs that load the plugin on first use,
@@ -371,6 +372,43 @@ return {
             -- Diff management
             { '<leader>aa', '<cmd>ClaudeCodeDiffAccept<cr>', desc = '[A]ccept diff' },
             { '<leader>ad', '<cmd>ClaudeCodeDiffDeny<cr>', desc = '[D]eny diff' },
+        },
+    }, -- }}}
+
+    -- CodeCompanion {{{
+    {
+        'olimorris/codecompanion.nvim',
+        version = '^20.0.0',
+        dependencies = {
+            -- Must track master when codecompanion is pinned to a release (codecompanion#377)
+            { 'nvim-lua/plenary.nvim', branch = 'master' },
+            'nvim-treesitter/nvim-treesitter',
+        },
+        cmd = {
+            'CodeCompanion',
+            'CodeCompanionChat',
+            'CodeCompanionActions',
+            'CodeCompanionCmd',
+            'CodeCompanionCLI',
+            'CodeCompanionCodeReview',
+        },
+        keys = {
+            { '<leader>ac', '<cmd>CodeCompanionChat Toggle<cr>', mode = { 'n', 'v' }, desc = '[C]hat Toggle' },
+            { '<leader>aa', '<cmd>CodeCompanionChat Add<cr>', mode = 'v', desc = '[A]dd Selection to Chat' },
+            { '<leader>ap', '<cmd>CodeCompanionActions<cr>', mode = { 'n', 'v' }, desc = 'Action [P]alette' },
+            { '<leader>an', '<cmd>CodeCompanionChat<cr>', desc = '[N]ew Chat' },
+        },
+        opts = {
+            -- Chat only: Claude Code over ACP with the default (non-yolo) command,
+            -- authenticated by the existing Claude Code login
+            interactions = {
+                chat = { adapter = 'claude_code' },
+            },
+            display = {
+                chat = {
+                    window = { layout = 'vertical', position = 'right' },
+                },
+            },
         },
     }, -- }}}
 }
