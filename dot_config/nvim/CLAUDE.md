@@ -52,7 +52,6 @@ The following plugins are present but disabled via `cond = false`:
 - scope.nvim - Tab-scoped buffers
 - neo-tree - File tree explorer (replaced by oil.nvim)
 - yazi.nvim - Terminal file manager
-- vim-tmux-navigator - Tmux pane navigation
 - mini.files - Mini file explorer
 
 ### Key Architectural Patterns

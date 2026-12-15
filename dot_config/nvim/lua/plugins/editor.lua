@@ -239,12 +239,11 @@ return {
     -- Vim Tmux Navigator {{{
     {
         'christoomey/vim-tmux-navigator',
-        cond = false,
         keys = {
             { '<C-h>', '<cmd>TmuxNavigateLeft<CR>', desc = 'Tmux Window Left' },
             { '<C-l>', '<cmd>TmuxNavigateRight<CR>', desc = 'Tmux Window Right' },
-            { '<C-A-j>', '<cmd>TmuxNavigateDown<CR>', desc = 'Tmux Window Down' },
-            { '<C-A-k>', '<cmd>TmuxNavigateUp<CR>', desc = 'Tmux Window Up' },
+            { '<C-j>', '<cmd>TmuxNavigateDown<CR>', desc = 'Tmux Window Down' },
+            { '<C-k>', '<cmd>TmuxNavigateUp<CR>', desc = 'Tmux Window Up' },
         },
         cmd = {
             'TmuxNavigateLeft',

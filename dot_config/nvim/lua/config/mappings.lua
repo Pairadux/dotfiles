@@ -25,12 +25,6 @@ map('i', '<S-Tab>',   '<C-d>',   { desc = 'Undent in insert mode', silent = true
 -- NORMAL MODE MAPPINGS
 ------------------------------------------------------------
 
--- Window Movement
-map('n', '<C-h>', '<C-w>h', { desc = 'Switch Window Left' })
-map('n', '<C-l>', '<C-w>l', { desc = 'Switch Window Right' })
-map('n', '<C-j>', '<C-w>j', { desc = 'Switch Window Down' })
-map('n', '<C-k>', '<C-w>k', { desc = 'Switch Window Up' })
-
 -- Window Sizing
 map('n', '<leader>wt', function() vim.api.nvim_win_set_width(0, math.floor(vim.o.columns / 3)) end, { desc = '[W]indow to a [T]hird of the Width' })
 
@@ -45,7 +39,7 @@ map('n', '<Tab>',   '<cmd>bnext<CR>', { desc = 'Buffer Goto Next' })
 map('n', '<S-Tab>', '<cmd>bprev<CR>', { desc = 'Buffer Goto Prev' })
 
 -- Miscellaneous Normal Mappings
--- Built-in multicursor clears on <C-l>, which is taken by window movement above
+-- Built-in multicursor clears on <C-l>, which is taken by vim-tmux-navigator
 local mcursor_ns = vim.api.nvim_create_namespace 'nvim.multicursor'
 map('n', '<Esc>', function()
     vim.cmd.nohlsearch()
@@ -76,11 +70,11 @@ map('v', 'gs', function() util.squeeze_interior_whitespace() end, { noremap = tr
 -- TERMINAL MODE MAPPINGS
 ------------------------------------------------------------
 
-map('t', '<C-x>', '<C-\\><C-N>',       { desc = 'Exit Terminal Mode' })
-map('t', '<C-h>', '<C-\\><C-N><C-w>h', { desc = 'Switch Window Left' })
-map('t', '<C-l>', '<C-\\><C-N><C-w>l', { desc = 'Switch Window Right' })
-map('t', '<C-j>', '<C-\\><C-N><C-w>j', { desc = 'Switch Window Down' })
-map('t', '<C-k>', '<C-\\><C-N><C-w>k', { desc = 'Switch Window Up' })
+map('t', '<C-x>', '<C-\\><C-N>',                           { desc = 'Exit Terminal Mode' })
+map('t', '<C-h>', '<C-\\><C-N><cmd>TmuxNavigateLeft<CR>',  { desc = 'Tmux Window Left' })
+map('t', '<C-l>', '<C-\\><C-N><cmd>TmuxNavigateRight<CR>', { desc = 'Tmux Window Right' })
+map('t', '<C-j>', '<C-\\><C-N><cmd>TmuxNavigateDown<CR>',  { desc = 'Tmux Window Down' })
+map('t', '<C-k>', '<C-\\><C-N><cmd>TmuxNavigateUp<CR>',    { desc = 'Tmux Window Up' })
 
 ------------------------------------------------------------
 -- ARCHIVED/DEPRECATED MAPPINGS
