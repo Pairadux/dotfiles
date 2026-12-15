@@ -134,6 +134,8 @@ return {
             dashboard = {
                 wo = {
                     fillchars = 'eob: ',
+                    scrolloff = 0,
+                    scrolloffpad = 0,
                 },
             },
         },
