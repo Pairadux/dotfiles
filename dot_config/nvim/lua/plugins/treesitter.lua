@@ -57,7 +57,7 @@ return {
                     vim.treesitter.start()
                     -- gdscript uses Neovim's bundled indent/gdscript.vim (recommended tabs, width 4)
                     if vim.bo.filetype ~= 'gdscript' then
-                        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                        vim.bo.indentexpr = require('nvim-treesitter').indentexpr
                     end
                 end,
             })
