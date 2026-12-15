@@ -402,6 +402,17 @@ return {
                 mode = { 'n', 'v' },
                 desc = 'Chat Toggle in [B]uffer',
             },
+            {
+                '<leader>ai',
+                function()
+                    -- New chat in a float under the cursor for one-off questions; a visual selection is included
+                    require('codecompanion').chat {
+                        window_opts = { layout = 'float', relative = 'cursor', row = 1, col = 0, width = 0.6, height = 0.4 },
+                    }
+                end,
+                mode = { 'n', 'v' },
+                desc = '[I]nline Chat at Cursor',
+            },
             { '<leader>aa', '<cmd>CodeCompanionChat Add<cr>', mode = 'v', desc = '[A]dd Selection to Chat' },
             { '<leader>ap', '<cmd>CodeCompanionActions<cr>', mode = { 'n', 'v' }, desc = 'Action [P]alette' },
             { '<leader>an', '<cmd>CodeCompanionChat<cr>', desc = '[N]ew Chat' },
