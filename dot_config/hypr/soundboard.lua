@@ -19,8 +19,12 @@
 -- the bare bank is silent. The modifier does no other work here: the Voyager sends
 -- the whole chord as one key, so a bare F-key is just as unambiguous.
 --
--- The tradeoff is the other direction: Hyprland grabs these globally, so an
--- assigned key is gone from every app. Known casualties if assigned --
+-- The banks only fire for keys the Voyager sends (hyprland.lua passes the
+-- device scope into setup), so the same F-keys from any other keyboard, or
+-- from the mouse, reach apps as usual, and unplugging the Voyager frees them.
+--
+-- The tradeoff is the other direction: on the Voyager itself an assigned key
+-- is gone from every app. Known casualties if assigned --
 -- F12 (Steam screenshot, still on its default here; also browser devtools),
 -- F11 (browser fullscreen), F5 (browser reload), F5/F9 (quicksave/quickload in
 -- some games), ALT + F4 (close window), ALT + period (shell's last argument).
@@ -179,7 +183,8 @@ end
 
 --- Binds both banks and the stop key. Called from hyprland.lua; `hl` is a Hyprland
 --- global and only exists at that point.
-local function setup()
+--- @param bankOpts table bind options for the banks, carrying the device scope
+local function setup(bankOpts)
     local banks = {
         [""]  = plain,
         [mod] = alt,
@@ -188,10 +193,12 @@ local function setup()
     for mods, slots in pairs(banks) do
         for key, slot in pairs(slots) do
             local chord = mods ~= "" and (mods .. " + " .. resolve(key)) or resolve(key)
-            hl.bind(chord, hl.dsp.exec_cmd('pwsp-cli action play-hotkey "' .. slot .. '"'))
+            hl.bind(chord, hl.dsp.exec_cmd('pwsp-cli action play-hotkey "' .. slot .. '"'), bankOpts)
         end
     end
 
+    -- Unscoped: the sound picker can start a sound from any keyboard, so any
+    -- keyboard can stop it.
     hl.bind(stopChord, hl.dsp.exec_cmd("pwsp-cli action stop"))
 end
 

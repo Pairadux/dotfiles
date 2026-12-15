@@ -207,8 +207,12 @@ hl.config({
     },
 })
 
+-- The Voyager's key-sending interfaces. Its consumer and system control
+-- interfaces carry only media and power keys.
+local voyager = { "zsa-technology-labs-voyager", "zsa-technology-labs-voyager-keyboard" }
+
 -- The Voyager handles its own layout, so keep a real Caps Lock there.
-for _, name in ipairs({ "zsa-technology-labs-voyager", "zsa-technology-labs-voyager-keyboard" }) do
+for _, name in ipairs(voyager) do
     hl.device({ name = name, kb_options = "caps:capslock" })
 end
 
@@ -274,6 +278,17 @@ local mainMod = "SUPER"
 --- @return table
 local function desc(text)
     return { description = text }
+end
+
+--- Scopes a bind to keys the Voyager sends, so the same key from any other
+--- keyboard reaches the focused app as usual. With the Voyager unplugged, the
+--- bind simply never fires.
+--- @param opts? table bind options to extend
+--- @return table
+local function fromVoyager(opts)
+    opts = opts or {}
+    opts.device = { inclusive = true, list = voyager }
+    return opts
 end
 
 -- Apps
@@ -373,7 +388,7 @@ hl.bind(mainMod .. " + SHIFT + Z", function()
     hl.config({ cursor = { zoom_factor = zoomed and 1 or zoomFactor } })
 end, desc("Zoom: Toggle magnifier at the cursor"))
 
-require("soundboard").setup()
+require("soundboard").setup(fromVoyager())
 
 -- Cheat sheets: this section, and the soundboard banks drawn from the same tables.
 hl.bind(mainMod .. " + slash",         hl.dsp.exec_cmd(bindSheet),  desc("Help: Keybinds"))
@@ -390,10 +405,10 @@ local cassetteTrim = [[err=$(cassette-trim 2>&1 >/dev/null) || notify-send -u cr
 local cassetteList = [[err=$(cassette-clips 2>&1 >/dev/null) || notify-send -u critical -a cassette "Clip manager failed" "$err"]]
 local cassettePlay = [[out=$(clip=$(cassette current 2>&1) || { echo "$clip"; exit; }; pwsp-cli action play --volume 4 "$clip" 2>&1); case $out in "true : "*) ;; *) notify-send -u critical -a cassette "Play failed" "$out" ;; esac]]
 
-hl.bind("XF86AudioMicMute",   hl.dsp.exec_cmd(cassetteClip),       desc("Cassette: Save the last 30 seconds")) -- F20
-hl.bind("XF86TouchpadToggle", hl.dsp.exec_cmd(cassetteList),       desc("Cassette: Manage clips"))             -- F21
-hl.bind("XF86TouchpadOn",     hl.dsp.exec_cmd(cassetteTrim),       desc("Cassette: Trim the current clip"))    -- F22
-hl.bind("F24",                hl.dsp.exec_cmd(cassettePlay),       desc("Cassette: Play the current clip into Discord"))
+hl.bind("XF86AudioMicMute",   hl.dsp.exec_cmd(cassetteClip), fromVoyager(desc("Cassette: Save the last 30 seconds"))) -- F20
+hl.bind("XF86TouchpadToggle", hl.dsp.exec_cmd(cassetteList), fromVoyager(desc("Cassette: Manage clips")))             -- F21
+hl.bind("XF86TouchpadOn",     hl.dsp.exec_cmd(cassetteTrim), fromVoyager(desc("Cassette: Trim the current clip")))    -- F22
+hl.bind("F24",                hl.dsp.exec_cmd(cassettePlay), fromVoyager(desc("Cassette: Play the current clip into Discord")))
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
