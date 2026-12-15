@@ -24,7 +24,6 @@ o.mouse          = ''    -- Disable mouse support
 o.showmode       = false -- Don't show mode (already in status line)
 o.laststatus     = 3     -- Use global statusline
 o.scrolloff      = 10    -- Minimal lines of context
-o.scrolloffpad   = 1     -- Keep that context at end of file too
 o.signcolumn     = 'yes'
 o.showtabline    = 0
 
