@@ -412,6 +412,19 @@ return {
             interactions = {
                 chat = { adapter = 'claude_code' },
             },
+            adapters = {
+                acp = {
+                    -- Start every session read-only; otherwise the agent defaults to `auto`,
+                    -- which lets Claude edit files and run commands without asking
+                    claude_code = function()
+                        return require('codecompanion.adapters').extend('claude_code', {
+                            defaults = {
+                                session_config_options = { mode = 'plan' },
+                            },
+                        })
+                    end,
+                },
+            },
             display = {
                 chat = {
                     window = { layout = 'vertical', position = 'right' },
