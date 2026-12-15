@@ -92,7 +92,7 @@ return {
         lazy = false,
         dependencies = {
             'nvim-lua/plenary.nvim',
-            'nvim-tree/nvim-web-devicons', -- not strictly required, but recommended
+            'nvim-mini/mini.icons', -- not strictly required, but recommended
             'MunifTanjim/nui.nvim',
         },
         keys = {
@@ -141,7 +141,7 @@ return {
         'stevearc/oil.nvim',
         lazy = false,
         cond = false,
-        dependencies = { 'nvim-tree/nvim-web-devicons' },
+        dependencies = { 'nvim-mini/mini.icons' },
         cmd = 'Oil',
         keys = {
             { '<leader>oo', '<cmd>Oil --preview<CR>', desc = '[O]pen [O]il' },

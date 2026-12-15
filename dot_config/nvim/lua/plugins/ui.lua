@@ -73,6 +73,22 @@ return {
         },
     }, -- }}}
 
+    -- Mini Icons {{{
+    {
+        'nvim-mini/mini.icons',
+        lazy = true,
+        opts = {
+            style = vim.g.have_nerd_font and 'glyph' or 'ascii',
+        },
+        -- Plugins that only know nvim-web-devicons get mini.icons through its mock
+        init = function()
+            package.preload['nvim-web-devicons'] = function()
+                require('mini.icons').mock_nvim_web_devicons()
+                return package.loaded['nvim-web-devicons']
+            end
+        end,
+    }, -- }}}
+
     -- Indent Blankline {{{
     {
         'lukas-reineke/indent-blankline.nvim',
@@ -86,7 +102,7 @@ return {
         'nvim-lualine/lualine.nvim',
         event = 'VeryLazy',
         dependencies = {
-            'nvim-tree/nvim-web-devicons',
+            'nvim-mini/mini.icons',
         },
         opts = {
             options = {
@@ -110,7 +126,7 @@ return {
         lazy = false,
         -- event = 'VimEnter',
         dependencies = {
-            'nvim-tree/nvim-web-devicons',
+            'nvim-mini/mini.icons',
         },
         opts = {
             options = {
