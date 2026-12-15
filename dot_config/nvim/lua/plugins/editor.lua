@@ -286,6 +286,7 @@ return {
                 { '<leader>i', group = '[I]nsert', icon = { icon = '', color = 'orange' } },
                 { '<leader>l', group = '[L]anguage', icon = { icon = '󰒋', color = 'orange' } },
                 { '<leader>t', group = '[T]oggle', icon = { icon = '', color = 'orange' } },
+                { '<leader>w', group = '[W]indow', icon = { icon = '', color = 'orange' } },
                 { '<localleader>n', group = '[N]eorg', icon = { icon = '󰎚', color = 'blue' } },
                 { '[', group = 'Prev' },
                 { ']', group = 'Next' },

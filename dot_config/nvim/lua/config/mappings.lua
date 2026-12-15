@@ -31,6 +31,9 @@ map('n', '<C-l>', '<C-w>l', { desc = 'Switch Window Right' })
 map('n', '<C-j>', '<C-w>j', { desc = 'Switch Window Down' })
 map('n', '<C-k>', '<C-w>k', { desc = 'Switch Window Up' })
 
+-- Window Sizing
+map('n', '<leader>wt', function() vim.api.nvim_win_set_width(0, math.floor(vim.o.columns / 3)) end, { desc = '[W]indow to a [T]hird of the Width' })
+
 -- Tab Management
 -- map('n', '<leader><Tab>n', '<Cmd>$tabnew<CR>  ', { desc = '[Tab] [N]ew Tab' })
 -- map('n', '<leader><Tab>x', '<Cmd>tabclose<CR>',  { desc = '[Tab] Close'     })
