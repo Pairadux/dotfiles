@@ -146,6 +146,7 @@ return {
                 preset = 'super-tab',
                 ['<C-j>'] = { 'select_next', 'fallback' },
                 ['<C-k>'] = { 'select_prev', 'fallback' },
+                ['<C-f>'] = { 'select_and_accept', 'fallback' },
             },
             appearance = {
                 -- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
