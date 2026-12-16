@@ -155,7 +155,13 @@ return {
                 -- rust_analyzer = {},    -- pairs with 'rust-analyzer' (or rustup's copy)
                 -- Python: ty (types, completion, navigation) + ruff (lint, format, imports).
                 -- ty finds the project's .venv on its own, so uv venvs need no activation.
-                ty = {},
+                -- Neovim disables file watching on Linux by default; opting ty in lets it
+                -- pick up new/renamed modules without :lsp restart (needs inotify-tools).
+                ty = {
+                    capabilities = {
+                        workspace = { didChangeWatchedFiles = { dynamicRegistration = true } },
+                    },
+                },
                 ruff = {},
                 -- jdtls = {
                 --     cmd = {
