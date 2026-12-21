@@ -183,9 +183,6 @@ hl.config({
         focus_on_activate         = false,
         -- Lets lock.sh hand a crashed hyprlock's lock to a new one.
         allow_session_lock_restore = true,
-        -- Wakes monitors that ~/.local/bin/screens turned off. Only input
-        -- devices count, so typing over SSH leaves them off.
-        key_press_enables_dpms = true,
     },
 
     input = {
@@ -401,6 +398,15 @@ hl.bind(mainMod .. " + SHIFT + Escape", hl.dsp.exec_cmd(lockscreen), desc("Sessi
 -- Sunshine only runs its undo when the app is quit, not on a bare disconnect,
 -- which would otherwise leave the desk with every display off.
 hl.bind(mainMod .. " + CTRL + Escape", hl.dsp.exec_cmd(streamDisp .. " stop"), desc("Session: Restore monitors after streaming"))
+-- Wakes monitors that ~/.local/bin/screens turned off, on the lock screen too.
+-- misc.key_press_enables_dpms would do it for every device that can send keys,
+-- including the MoveMaster gear. Escape still reaches the focused app.
+hl.bind("Escape", hl.dsp.dpms({ action = "on" }), {
+    description   = "Session: Wake monitors (Kinesis)",
+    device        = { inclusive = true, list = { "kinesis-freestyle-edge-rgb-keyboard" } },
+    locked        = true,
+    non_consuming = true,
+})
 
 -- Cassette
 local cassetteClip = [[out=$(cassette clip 2>&1) && notify-send -a cassette "Clip saved" "$out" || notify-send -u critical -a cassette "Clip failed" "$out"]]
