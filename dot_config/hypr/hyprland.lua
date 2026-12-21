@@ -183,6 +183,9 @@ hl.config({
         focus_on_activate         = false,
         -- Lets lock.sh hand a crashed hyprlock's lock to a new one.
         allow_session_lock_restore = true,
+        -- Wakes monitors that ~/.local/bin/screens turned off. Only input
+        -- devices count, so typing over SSH leaves them off.
+        key_press_enables_dpms = true,
     },
 
     input = {
