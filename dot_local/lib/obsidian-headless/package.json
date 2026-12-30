@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "dependencies": { "obsidian-headless": "0.0.14" },
+  "allowScripts": { "better-sqlite3": true }
+}
