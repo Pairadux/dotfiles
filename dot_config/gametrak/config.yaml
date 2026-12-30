@@ -40,6 +40,7 @@ games:
     - class: Carrion
       name: CARRION
     - class: Parking Garage Rally Circuit
+    - class: JOHN GLEEP
 settings:
     notifications: true
     log_sessions: true
