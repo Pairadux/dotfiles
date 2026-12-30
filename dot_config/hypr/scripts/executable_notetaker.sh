@@ -7,7 +7,7 @@
 #
 # Every capture is its own markdown file. The kind selects the destination
 # folder; the folder IS the type, so no `type` property is written. Output
-# matches the QuickAdd "Capture" template so Bases treat scripted and in-app
+# matches the vault's "Capture" template so Bases treat scripted and in-app
 # captures the same. Obsidian does not need to be running.
 #
 # Headless sync uploads anything in the vault within a second, so the capture is
@@ -17,8 +17,9 @@ VAULT="$HOME/Vault"
 DRAFTS="${XDG_STATE_HOME:-$HOME/.local/state}/notetaker"
 kind="${1:-Note}"
 
+# Plain notes land in an inbox, apart from the titled notes they get sorted into.
 case "$kind" in
-    Note)        dir="$VAULT/Notes" ;;
+    Note)        dir="$VAULT/Notes/Quick Notes" ;;
     Idea)        dir="$VAULT/Ideas" ;;
     Observation) dir="$VAULT/Observations" ;;
     Memory)      dir="$VAULT/Memories" ;;
