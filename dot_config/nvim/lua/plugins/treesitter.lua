@@ -10,7 +10,10 @@ return {
         'nvim-treesitter/nvim-treesitter',
         branch = 'main',
         version = false,
-        build = ':TSUpdate',
+        -- Not ':TSUpdate': it returns before parsers are built, so `Lazy! sync | qa` (topgrade) quits mid-update.
+        build = function()
+            require('nvim-treesitter').update(nil, { summary = true }):wait(300000)
+        end,
         lazy = false,
         config = function()
             local ts = require 'nvim-treesitter'
