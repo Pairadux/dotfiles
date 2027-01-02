@@ -80,7 +80,6 @@ local lockscreen  = "~/.config/hypr/scripts/lock.sh"
 local pdfViewer   = "zathura"
 local noteTaker   = "~/.config/hypr/scripts/notetaker.sh"
 local picker      = "~/.config/hypr/scripts/picker.sh"
-local soundSheet  = "~/.config/hypr/scripts/soundboard-show.sh"
 local bindSheet   = "~/.config/hypr/scripts/binds-show.sh"
 local streamDisp  = "~/.config/hypr/scripts/stream-display.sh"
 local mpdVolume   = "~/.config/hypr/scripts/mpd-volume.sh"
@@ -275,7 +274,8 @@ end
 -- this section is kept sorted by how often a bind is reached for -- everyday at
 -- the top, niche at the bottom. Consecutive binds in a group that share a
 -- description are shown as one row. A bind with no description stays off the
--- sheet (the soundboard has its own).
+-- sheet. The Voyager's soundboard layer is not here at all: its keys send
+-- nothing, and cartwall reads them straight from the keyboard.
 
 local mainMod = "SUPER"
 
@@ -283,17 +283,6 @@ local mainMod = "SUPER"
 --- @return table
 local function desc(text)
     return { description = text }
-end
-
---- Scopes a bind to keys the Voyager sends, so the same key from any other
---- keyboard reaches the focused app as usual. With the Voyager unplugged, the
---- bind simply never fires.
---- @param opts? table bind options to extend
---- @return table
-local function fromVoyager(opts)
-    opts = opts or {}
-    opts.device = { inclusive = true, list = voyager }
-    return opts
 end
 
 -- Apps
@@ -369,6 +358,9 @@ hl.bind(mainMod .. " + RIGHT",       hl.dsp.exec_cmd("mpc next"),         desc("
 hl.bind(mainMod .. " + LEFT",        hl.dsp.exec_cmd("mpc prev"),         desc("Media: Previous track"))
 hl.bind(mainMod .. " + UP",          hl.dsp.exec_cmd(mpdVolume .. " +5"), desc("Media: Volume up"))
 hl.bind(mainMod .. " + DOWN",        hl.dsp.exec_cmd(mpdVolume .. " -5"), desc("Media: Volume down"))
+-- For the keyboards without a soundboard layer, since the picker can start a
+-- sound from any of them.
+hl.bind(mainMod .. " + backspace",   hl.dsp.exec_cmd("pwsp-cli action stop"), desc("Media: Stop soundboard sounds"))
 
 -- Picker
 hl.bind(mainMod .. " + P",                  hl.dsp.exec_cmd(picker),                  desc("Pickers: All pickers"))
@@ -393,11 +385,9 @@ hl.bind(mainMod .. " + SHIFT + Z", function()
     hl.config({ cursor = { zoom_factor = zoomed and 1 or zoomFactor } })
 end, desc("Zoom: Toggle magnifier at the cursor"))
 
-require("soundboard").setup(fromVoyager())
-
--- Cheat sheets: this section, and the soundboard banks drawn from the same tables.
-hl.bind(mainMod .. " + slash",         hl.dsp.exec_cmd(bindSheet),  desc("Help: Keybinds"))
-hl.bind(mainMod .. " + SHIFT + slash", hl.dsp.exec_cmd(soundSheet), desc("Help: Soundboard"))
+-- What the keys do: this section, and the soundboard layer.
+hl.bind(mainMod .. " + slash",         hl.dsp.exec_cmd(bindSheet),         desc("Help: Keybinds"))
+hl.bind(mainMod .. " + SHIFT + slash", hl.dsp.exec_cmd("cartwall-editor"), desc("Help: Soundboard"))
 
 hl.bind(mainMod .. " + SHIFT + Escape", hl.dsp.exec_cmd(lockscreen), desc("Session: Lock screen"))
 -- Sunshine only runs its undo when the app is quit, not on a bare disconnect,
@@ -412,17 +402,6 @@ hl.bind("Escape", hl.dsp.dpms({ action = "on" }), {
     locked        = true,
     non_consuming = true,
 })
-
--- Cassette
-local cassetteClip = [[out=$(cassette clip 2>&1) && notify-send -a cassette "Clip saved" "$out" || notify-send -u critical -a cassette "Clip failed" "$out"]]
-local cassetteTrim = [[err=$(cassette-trim 2>&1 >/dev/null) || notify-send -u critical -a cassette "Trim failed" "$err"]]
-local cassetteList = [[err=$(cassette-clips 2>&1 >/dev/null) || notify-send -u critical -a cassette "Clip manager failed" "$err"]]
-local cassettePlay = [[out=$(clip=$(cassette current 2>&1) || { echo "$clip"; exit; }; pwsp-cli action play --volume 4 "$clip" 2>&1); case $out in "true : "*) ;; *) notify-send -u critical -a cassette "Play failed" "$out" ;; esac]]
-
-hl.bind("XF86AudioMicMute",   hl.dsp.exec_cmd(cassetteClip), fromVoyager(desc("Cassette: Save the last 30 seconds"))) -- F20
-hl.bind("XF86TouchpadToggle", hl.dsp.exec_cmd(cassetteList), fromVoyager(desc("Cassette: Manage clips")))             -- F21
-hl.bind("XF86TouchpadOn",     hl.dsp.exec_cmd(cassetteTrim), fromVoyager(desc("Cassette: Trim the current clip")))    -- F22
-hl.bind("F24",                hl.dsp.exec_cmd(cassettePlay), fromVoyager(desc("Cassette: Play the current clip into Discord")))
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
@@ -460,7 +439,7 @@ hl.window_rule({
     stay_focused = true,
 })
 
--- Cassette clip manager (F21). No stay_focused: the trim window it opens
+-- Cassette clip manager. No stay_focused: the trim window it opens
 -- must take focus, and focus comes back to the list when trim closes.
 hl.window_rule({
     name  = "cassette-clips",
@@ -469,6 +448,16 @@ hl.window_rule({
     float  = true,
     center = true,
     size   = { 900, 480 },
+})
+
+-- Cartwall, the soundboard editor. The board is wide, so a tile shrinks it.
+hl.window_rule({
+    name  = "cartwall-editor",
+    match = { class = "^(cartwall-editor)$" },
+
+    float  = true,
+    center = true,
+    size   = { 1560, 760 },
 })
 
 -- A new window gets no focus while a game has the pointer locked (Barony),
