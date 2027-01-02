@@ -208,8 +208,13 @@ hl.config({
 })
 
 -- The Voyager's key-sending interfaces. Its consumer and system control
--- interfaces carry only media and power keys.
-local voyager = { "zsa-technology-labs-voyager", "zsa-technology-labs-voyager-keyboard" }
+-- interfaces carry only media and power keys. Reconnecting the board, which
+-- flashing it also does, can bring the first one back with a -1 suffix.
+local voyager = {
+    "zsa-technology-labs-voyager",
+    "zsa-technology-labs-voyager-1",
+    "zsa-technology-labs-voyager-keyboard",
+}
 
 -- The Voyager handles its own layout, so keep a real Caps Lock there.
 for _, name in ipairs(voyager) do
