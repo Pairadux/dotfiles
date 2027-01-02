@@ -122,31 +122,3 @@ autocmd('VimEnter', {
         end
     end,
 })
-
--- Soundboard reordering: in hypr/soundboard.lua the F-key is a fixed slot and only
--- the sound moves between them, so mini.move's line moves would drag the key along
--- and change nothing. Shadow them here with a swap of just the value: <M-j>/<M-k>
--- reorder within a bank, <M-h>/<M-l> trade a sound with the other bank's same key.
--- The banks name F-keys the board does not print, so the keycap hints label each
--- slot with the key that actually fires it.
-autocmd({ 'BufReadPost', 'BufNewFile' }, {
-    desc = 'Soundboard slot moves and keycap hints',
-    pattern = '*/hypr/soundboard.lua',
-    callback = function(args)
-        local util = require 'util'
-        local banks = { 'plain', 'meta' }
-        local map = function(lhs, rhs, desc)
-            vim.keymap.set('n', lhs, rhs, { buffer = args.buf, desc = desc })
-        end
-        map('<M-j>', util.move_value_down, 'Move sound down a slot')
-        map('<M-k>', util.move_value_up, 'Move sound up a slot')
-        map('<M-l>', function()
-            util.swap_bank_next(banks)
-        end, 'Swap sound into the next bank')
-        map('<M-h>', function()
-            util.swap_bank_prev(banks)
-        end, 'Swap sound into the previous bank')
-
-        require('soundboard').attach(args.buf)
-    end,
-})
